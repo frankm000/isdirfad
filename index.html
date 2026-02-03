@@ -6,354 +6,159 @@
   <title>Tap Hero</title>
   <style>
     :root{
-      --bg1:#0b1020;
-      --bg2:#111b35;
-      --text:#e9efff;
-      --muted:#a9b7e6;
-      --card: rgba(255,255,255,.06);
-      --border: rgba(255,255,255,.12);
+      --bg1:#0b1020; --bg2:#111b35; --text:#e9efff; --muted:#a9b7e6;
+      --card: rgba(255,255,255,.06); --border: rgba(255,255,255,.12);
     }
     *{box-sizing:border-box}
     body{
-      margin:0;
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:22px;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      padding:22px; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
       color:var(--text);
       background:
         radial-gradient(900px 500px at 20% 10%, rgba(74,215,255,.20), transparent 55%),
         radial-gradient(700px 500px at 80% 30%, rgba(255,59,106,.18), transparent 55%),
         linear-gradient(180deg, var(--bg1), var(--bg2));
-      overflow:hidden;
     }
     .wrap{ width:min(680px, 100%); text-align:center; }
     .card{
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:18px;
-      padding:18px 16px 20px;
-      backdrop-filter: blur(8px);
+      background:var(--card); border:1px solid var(--border); border-radius:18px;
+      padding:18px 16px 20px; backdrop-filter: blur(8px);
       box-shadow: 0 20px 70px rgba(0,0,0,.35);
-      position:relative;
-      overflow:hidden;
     }
-    .topline{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
-      padding:4px 2px 12px;
-    }
-    .brand{ font-weight:800; letter-spacing:.2px; display:flex; align-items:center; gap:10px; }
+    .topline{ display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; }
+    .brand{ font-weight:800; display:flex; gap:10px; align-items:center; }
     .pill{
-      font-size:12px; color:var(--muted);
-      border:1px solid var(--border);
-      padding:6px 10px; border-radius:999px;
-      background: rgba(0,0,0,.12);
-      user-select:none;
+      font-size:12px; padding:6px 10px; border-radius:999px;
+      border:1px solid var(--border); background: rgba(0,0,0,.12);
+      color:var(--muted);
     }
-    h1{ margin:8px 0 6px; font-size: clamp(22px, 4.8vw, 34px); line-height:1.08; }
-    p{ margin:0 0 14px; color:var(--muted); font-size:14.5px; }
+    h1{ font-size:26px; margin:6px 0; }
+    p{ font-size:14px; color:var(--muted); }
 
     .heroBtn{
-      width:min(320px, 88vw);
-      margin:14px auto 10px;
-      aspect-ratio: 1/1;
-      border-radius:22px;
-      border:1px solid var(--border);
-      background: rgba(0,0,0,.18);
-      display:grid;
-      place-items:center;
+      width:300px; max-width:90vw; aspect-ratio:1/1; margin:16px auto;
+      border-radius:22px; border:1px solid var(--border);
+      background: rgba(0,0,0,.18); display:grid; place-items:center;
       cursor:pointer;
-      position:relative;
-      user-select:none;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
     }
     .heroImg{
-      width: 220px;
-      height: 220px;
-      object-fit: contain;
-      filter: drop-shadow(0 18px 25px rgba(0,0,0,.35));
-      transform-origin: 50% 70%;
-      animation: floaty 2.6s ease-in-out infinite;
+      width:220px; animation: floaty 2.6s ease-in-out infinite;
     }
     @keyframes floaty{
-      0%,100%{ transform: translateY(0px); }
+      0%,100%{ transform: translateY(0); }
       50%{ transform: translateY(-10px); }
     }
-    .tapPulse{ animation: pulse .22s ease-out; }
+    .tapPulse{ animation:pulse .22s ease-out; }
     @keyframes pulse{
-      0%{ transform: scale(1); }
-      60%{ transform: scale(.96); }
-      100%{ transform: scale(1); }
+      0%{ transform:scale(1); }
+      60%{ transform:scale(.96); }
+      100%{ transform:scale(1); }
     }
-
-    /* Milestones: no spin */
     .m20{ animation: floaty 1.8s ease-in-out infinite, wiggle .8s ease-in-out infinite; }
     .m30{ animation: floaty 1.5s ease-in-out infinite, wiggleStrong .45s ease-in-out infinite; }
-    @keyframes wiggle{
-      0%,100%{ transform: translateY(0) rotate(-1deg); }
-      50%{ transform: translateY(-6px) rotate(1deg); }
-    }
-    @keyframes wiggleStrong{
-      0%,100%{ transform: translateY(0) rotate(-4deg); }
-      50%{ transform: translateY(-8px) rotate(4deg); }
-    }
+    @keyframes wiggle{ 0%,100%{ rotate:-1deg;}50%{ rotate:1deg;} }
+    @keyframes wiggleStrong{ 0%,100%{ rotate:-4deg;}50%{ rotate:4deg;} }
 
-    .tapBurst{
-      position:absolute; inset:-40px;
-      opacity:0; pointer-events:none;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(74,215,255,.18), transparent 42%),
-        radial-gradient(circle at 60% 40%, rgba(255,59,106,.18), transparent 46%);
-      transform: scale(.95);
-    }
-    .burstOn{ animation: burst .30s ease-out; }
-    @keyframes burst{
-      0%{ opacity:0; transform:scale(.92); }
-      25%{ opacity:1; }
-      100%{ opacity:0; transform:scale(1.06); }
-    }
+    .status{ margin-top:10px; }
+    .stat{ display:inline-block; padding:8px 14px; border:1px solid var(--border);
+      border-radius:12px; background: rgba(0,0,0,.12); }
+    .msg{ margin-top:12px; padding:12px; border:1px dashed rgba(255,255,255,.18);
+      border-radius:14px; }
 
-    .status{
-      display:flex;
-      gap:10px;
-      justify-content:center;
-      flex-wrap:wrap;
-      margin-top:10px;
-    }
-    .stat{
-      border:1px solid var(--border);
-      background: rgba(0,0,0,.12);
-      padding:8px 12px;
-      border-radius:12px;
-      min-width: 120px;
-    }
-    .stat b{ display:block; font-size:16px; }
-    .stat span{ color:var(--muted); font-size:12px; }
-
-    .msg{
-      margin: 14px auto 0;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px dashed rgba(255,255,255,.18);
-      max-width: 560px;
-      background: rgba(0,0,0,.10);
-      min-height: 48px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-    }
-
-    /* Gift bag + confetti */
-    .giftBag{
-      position:absolute;
-      right:16px;
-      bottom:16px;
-      width:74px;
-      height:74px;
-      opacity:0;
-      transform: translateY(8px) scale(.95);
-      pointer-events:none;
-      filter: drop-shadow(0 18px 25px rgba(0,0,0,.35));
-    }
-    .giftOn{
-      opacity:1;
-      transform: translateY(0) scale(1);
-      transition: opacity .25s ease, transform .25s ease;
-      animation: bagWiggle .9s ease-in-out infinite;
-    }
-    @keyframes bagWiggle{
-      0%,100%{ rotate: -2deg; }
-      50%{ rotate: 2deg; }
-    }
-    .confetti{
-      position:absolute;
-      width:8px;
-      height:10px;
-      border-radius:2px;
-      pointer-events:none;
-    }
-
+    .footer{ margin-top:12px; font-size:12px; opacity:.6; }
     a{ color:#4ad7ff; }
-    .footer{ margin-top:12px; color: rgba(233,239,255,.55); font-size:12px; }
   </style>
 </head>
-
 <body>
   <div class="wrap">
     <div class="card">
       <div class="topline">
-        <div class="brand">
-          <span style="width:10px;height:10px;border-radius:50%;background:#4ad7ff;display:inline-block"></span>
-          Tap Hero
-        </div>
+        <div class="brand">Tap Hero</div>
         <div class="pill" id="modePill">Normal</div>
       </div>
 
-      <h1 id="title">Tap ihn. Er fliegt… irgendwie.</h1>
+      <h1>Tap ihn. Er fliegt… irgendwie.</h1>
       <p id="subtitle">Dir ist offensichtlich richtig fad, viel Spaß hier :)</p>
 
-      <div class="heroBtn" id="heroBtn" role="button" tabindex="0" aria-label="Helden antippen">
-        <div class="tapBurst" id="burst"></div>
-        <img class="heroImg" id="heroImg" src="hero.png" alt="Comic-Held mit Cape" />
-        <svg class="giftBag" id="giftBag" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M30 50h60v56a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V50z" fill="#ff3b6a"/>
-          <path d="M24 46a6 6 0 0 1 6-6h60a6 6 0 0 1 6 6v10H24V46z" fill="#ff5c86"/>
-        </svg>
+      <div class="heroBtn" id="heroBtn">
+        <img src="hero.png" class="heroImg" id="heroImg">
       </div>
 
       <div class="status">
-        <div class="stat">
-          <b id="count">0</b>
-          <span>Taps</span>
-        </div>
+        <div class="stat"><b id="count">0</b> Taps</div>
       </div>
 
       <div class="msg" id="msg">👆 Antippen, um ihn fliegen zu lassen.</div>
-
       <div class="footer">Made from your Mum with ❤️ in Austria</div>
     </div>
   </div>
 
-  <script>
-    let taps = 0;
-    let sprayed40 = false;
+<script>
+let taps=0;
+const heroBtn=document.getElementById('heroBtn');
+const heroImg=document.getElementById('heroImg');
+const countEl=document.getElementById('count');
+const msg=document.getElementById('msg');
+const subtitle=document.getElementById('subtitle');
+const mode=document.getElementById('modePill');
 
-    const heroBtn = document.getElementById('heroBtn');
-    const heroImg = document.getElementById('heroImg');
-    const burst = document.getElementById('burst');
-    const giftBag = document.getElementById('giftBag');
+// --- SOUND ENGINE ---
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+let audioCtx=null;
 
-    const countEl = document.getElementById('count');
-    const msgEl = document.getElementById('msg');
-    const subtitleEl = document.getElementById('subtitle');
-    const modePill = document.getElementById('modePill');
+function beep(freq=600, dur=0.06, type='square'){
+  if(!audioCtx) audioCtx=new AudioContext();
+  const o=audioCtx.createOscillator();
+  const g=audioCtx.createGain();
+  o.type=type; o.frequency.value=freq;
+  g.gain.value=0.04;
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start();
+  o.stop(audioCtx.currentTime+dur);
+}
 
-    function burstNow(){
-      burst.classList.remove('burstOn');
-      void burst.offsetWidth;
-      burst.classList.add('burstOn');
-    }
+function tapSound(){
+  if(taps<20) beep(600);
+  else if(taps<40) beep(800);
+  else beep(1000,0.08,'sawtooth');
+}
 
-    function tapPulse(){
-      heroImg.classList.remove('tapPulse');
-      void heroImg.offsetWidth;
-      heroImg.classList.add('tapPulse');
-    }
+// --- LOGIC ---
+heroBtn.onclick=()=>{
+  taps++;
+  countEl.textContent=taps;
+  heroImg.classList.remove('tapPulse');
+  void heroImg.offsetWidth;
+  heroImg.classList.add('tapPulse');
+  tapSound();
 
-    function confettiSpray(){
-      giftBag.classList.add('giftOn');
+  heroImg.classList.remove('m20','m30');
+  if(taps>=30) heroImg.classList.add('m30');
+  else if(taps>=20) heroImg.classList.add('m20');
 
-      const rect = giftBag.getBoundingClientRect();
-      const originX = rect.left + rect.width * 0.55;
-      const originY = rect.top + rect.height * 0.18;
+  if(taps>=100){
+    subtitle.textContent="DIR IST NICHT MEHR ZU HELFEN!!!!";
+  }else if(taps>=75){
+    subtitle.textContent="ui, du bist ein Volltrottel – nutz deine Zeit besser.";
+  }
 
-      const count = 120;
-      for (let i = 0; i < count; i++){
-        const el = document.createElement('div');
-        el.className = 'confetti';
-        const colors = ['#ff3b6a','#4ad7ff','#ffffff','#ffd24a','#9bff6a','#b38cff'];
-        el.style.background = colors[Math.floor(Math.random()*colors.length)];
-        el.style.left = originX + 'px';
-        el.style.top = originY + 'px';
-        el.style.opacity = '1';
-        document.body.appendChild(el);
-
-        const angle = (-Math.PI/2) + (Math.random()*1.2 - 0.6);
-        const speed = 6 + Math.random()*10;
-        const vx = Math.cos(angle) * speed;
-        const vy = Math.sin(angle) * speed;
-        const rot = (Math.random()*720 - 360);
-        const drift = (Math.random()*0.6 - 0.3);
-
-        const life = 1200 + Math.random()*800;
-        const start = performance.now();
-
-        function frame(t){
-          const dt = (t - start);
-          const p = Math.min(1, dt / life);
-
-          const x = vx * dt * 0.06 + drift * dt * 0.04;
-          const y = vy * dt * 0.06 + (dt*dt) * 0.0006;
-
-          el.style.transform = `translate(${x}px, ${y}px) rotate(${rot*p}deg)`;
-          el.style.opacity = String(1 - p);
-
-          if (p < 1) requestAnimationFrame(frame);
-          else el.remove();
-        }
-        requestAnimationFrame(frame);
-      }
-    }
-
-    function updateUI(){
-      countEl.textContent = String(taps);
-
-      // Animations tiers
-      heroImg.classList.remove('m20','m30');
-      if (taps >= 30) heroImg.classList.add('m30');
-      else if (taps >= 20) heroImg.classList.add('m20');
-
-      // Subtitle escalations (75/100)
-      if (taps >= 100){
-        subtitleEl.textContent = "DIR IST NICHT MEHR ZU HELFEN!!!!";
-      } else if (taps >= 75){
-        subtitleEl.textContent = "ui, du bist ein Volltrottel – nutz deine Zeit besser.";
-      } else {
-        subtitleEl.textContent = "Dir ist offensichtlich richtig fad, viel Spaß hier :)";
-      }
-
-      // Mode pill + message stages
-      if (taps >= 50){
-        modePill.textContent = "Verhütungs-Modus";
-        msgEl.innerHTML = 'Du solltest verhüten. <a href="https://www.durex.at/collections/alle-kondome" target="_blank" rel="noopener">Zu den Kondomen</a>';
-      } else if (taps >= 40){
-        modePill.textContent = "Party-Modus";
-        msgEl.textContent = "🎁 Party-Modus aktiviert.";
-      } else if (taps >= 30){
-        modePill.textContent = "Wackel++";
-        msgEl.textContent = "Jetzt wackelt er ordentlich.";
-      } else if (taps >= 20){
-        modePill.textContent = "Wackel-Modus";
-        msgEl.textContent = "Okay… das wird langsam absurd.";
-      } else if (taps > 0){
-        modePill.textContent = "Normal";
-        msgEl.textContent = "Whoosh.";
-      } else {
-        modePill.textContent = "Normal";
-        msgEl.textContent = "👆 Antippen, um ihn fliegen zu lassen.";
-      }
-    }
-
-    function doTap(){
-      taps += 1;
-      burstNow();
-      tapPulse();
-
-      if (taps === 40 && !sprayed40){
-        sprayed40 = true;
-        confettiSpray();
-      }
-
-      updateUI();
-    }
-
-    heroBtn.addEventListener('click', doTap);
-    heroBtn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' '){
-        e.preventDefault();
-        doTap();
-      }
-    });
-
-    updateUI();
-  </script>
+  if(taps>=50){
+    mode.textContent="Verhütungs-Modus";
+    msg.innerHTML='Du solltest verhüten. <a href="https://www.durex.at/collections/alle-kondome" target="_blank">Zu den Kondomen</a>';
+  }else if(taps>=40){
+    mode.textContent="Party-Modus";
+    msg.textContent="🎁 Party-Modus aktiviert.";
+    beep(300,0.2,'triangle');
+  }else if(taps>=30){
+    mode.textContent="Wackel++";
+    msg.textContent="Jetzt wackelt er ordentlich.";
+  }else if(taps>=20){
+    mode.textContent="Wackel-Modus";
+    msg.textContent="Okay… das wird langsam absurd.";
+  }else{
+    msg.textContent="Whoosh.";
+  }
+};
+</script>
 </body>
 </html>
